@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>湖說八道外送平台 | 少負擔，多回饋 · 3秒終結選餐困難</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0F0F0E',
+            charcoal: '#171715',
+            cardbg: '#1E1D1A',
+            gold: {
+              light: '#F3E5AB',
+              DEFAULT: '#D4AF37',
+              muted: '#B59449',
+              dark: '#8A6D2B',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0F0F0E;
+      color: #F5F0E6;
+      font-family: 'Noto Sans TC', sans-serif;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 15% 40%, rgba(181, 148, 73, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(212, 175, 55, 0.06) 0%, transparent 45%);
+      overflow-x: hidden;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA822A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border-frame {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: inset 0 0 0 3px #0F0F0E, inset 0 0 0 4px rgba(212, 175, 55, 0.25);
+      position: relative;
+    }
+
+    .gold-card {
+      background: linear-gradient(180deg, #1E1D1A 0%, #151412 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .gold-card:hover {
+      border-color: #D4AF37;
+      box-shadow: 0 8px 28px -6px rgba(212, 175, 55, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #E8CE7A 0%, #D4AF37 50%, #B59449 100%);
+      color: #12110F;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.48);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold:active {
+      transform: translateY(1px);
+    }
+
+    /* 羅盤旋轉動畫 */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .compass-spin {
+      animation: spinSlow 60s linear infinite;
+      transform-origin: center;
+    }
+
+    /* 阿嘟漂浮動畫 */
+    @keyframes floatAdu {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    .adu-float {
+      animation: floatAdu 3.5s ease-in-out infinite;
+    }
+
+    /* 盲盒震動與開箱光芒 */
+    @keyframes shakeBox {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-6deg) scale(1.05); }
+      40% { transform: rotate(6deg) scale(1.08); }
+      60% { transform: rotate(-5deg) scale(1.08); }
+      80% { transform: rotate(5deg) scale(1.05); }
+    }
+    .box-shaking {
+      animation: shakeBox 0.75s ease-in-out;
+    }
+
+    @keyframes popReveal {
+      0% { opacity: 0; transform: scale(0.85) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .reveal-anim {
+      animation: popReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F0F0E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #5C4B23;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    /* 票券鋸齒缺口 */
+    .voucher-ticket {
+      position: relative;
+      background: linear-gradient(135deg, #E5C875 0%, #C59B38 50%, #9E7822 100%);
+      color: #161410;
+    }
+    .voucher-ticket::before,
+    .voucher-ticket::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      background-color: #171715;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    .voucher-ticket::before { left: -13px; }
+    .voucher-ticket::after { right: -13px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-obsidian">
+
+  <!-- 頂部公告跑馬燈 -->
+  <div class="bg-gradient-to-r from-[#241E11] via-[#3A2F17] to-[#241E11] border-b border-gold/40 py-1.5 px-4 text-center text-xs md:text-sm text-gold-light tracking-wider">
+    <span class="font-bold text-gold">✦ 學生省錢通行證</span> ｜ 獨家低價平台服務費 $5 ｜ 週五全站免運日 ｜ 完食集滿 6 點免費換合作店家招牌美食
+  </div>
+
+  <!-- 導覽列 -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
+      <!-- 品牌識別 -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 md:w-11 md:h-11 rounded-full border border-gold/70 bg-cardbg flex items-center justify-center relative shadow-[0_0_15px_rgba(212,175,55,0.25)]">
+          <span class="font-serif font-black text-gold text-lg md:text-xl">湖</span>
+          <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-gold text-obsidian text-[10px] font-bold flex items-center justify-center">八</span>
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-lg md:text-2xl tracking-widest gold-gradient-text leading-none">
+            湖說八道外送平台
+          </h1>
+          <p class="text-[11px] text-gold-muted tracking-widest mt-1">少負擔，多回饋 · 校園美食盲抽</p>
+        </div>
+      </a>
+
+      <!-- 桌機版導覽連結 -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm tracking-wider text-stone-300">
+        <a href="#blindbox-section" class="hover:text-gold transition-colors flex items-center gap-1.5">
+          <span>🎁</span> 盲抽盒選餐
+        </a>
+        <a href="#coin-zone" class="hover:text-gold transition-colors flex items-center gap-1.5">
+          <span>🪙</span> 銅板價專區
+        </a>
+        <a href="#student-perks" class="hover:text-gold transition-colors flex items-center gap-1.5">
+          <span>🎓</span> 學生省錢攻略
+        </a>
+        <a href="#stamp-card-section" class="hover:text-gold transition-colors flex items-center gap-1.5">
+          <span> stamp </span> 阿嘟集點卡
+        </a>
+      </nav>
+
+      <!-- 右側功能按鈕 -->
+      <div class="flex items-center gap-2.5 md:gap-4">
+        <!-- 集點卡快速檢視 -->
+        <button onclick="scrollToSection('stamp-card-section')" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border border-gold/40 bg-cardbg/80 hover:border-gold text-xs text-gold-light transition">
+          <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+          <span>集點 <strong id="nav-stamp-count" class="text-gold font-bold">5</strong>/6</span>
+        </button>
+
+        <!-- 購物袋按鈕 -->
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2 px-3.5 py-2 rounded-lg border border-gold/60 bg-gradient-to-b from-[#26231B] to-[#171612] hover:border-gold text-gold-light text-sm transition shadow-md">
+          <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span class="hidden md:inline font-medium">外送袋</span>
+          <span id="cart-badge" class="bg-gold text-obsidian text-xs font-black px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主視覺區 (Hero KV Section) -->
+  <section id="top" class="relative pt-8 pb-14 md:pt-14 md:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <!-- 背景大型羅盤 SVG -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
+      <svg class="w-[680px] h-[680px] md:w-[860px] md:h-[860px] compass-spin" viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="190" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="4 4"/>
+        <circle cx="200" cy="200" r="165" stroke="#D4AF37" stroke-width="1.2"/>
+        <circle cx="200" cy="200" r="130" stroke="#B59449" stroke-width="0.6"/>
+        <polygon points="200,12 212,188 388,200 212,212 200,388 188,212 12,200 188,188" stroke="#D4AF37" stroke-width="1" fill="rgba(212,175,55,0.03)"/>
+        <polygon points="200,45 208,192 355,200 208,208 200,355 192,208 45,200 192,192" stroke="#D4AF37" stroke-width="0.7" transform="rotate(45 200 200)"/>
+      </svg>
+    </div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="gold-border-frame bg-charcoal/90 backdrop-blur-sm p-6 sm:p-10 md:p-12 rounded-sm">
+        <!-- 四角古典雕花裝飾 -->
+        <svg class="w-8 h-8 text-gold absolute top-2 left-2 opacity-80" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.79086 3.79086 2 6 2H30M6 26V10C6 7.79086 7.79086 6 10 6H26" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg class="w-8 h-8 text-gold absolute top-2 right-2 opacity-80 rotate-90" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.79086 3.79086 2 6 2H30M6 26V10C6 7.79086 7.79086 6 10 6H26" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg class="w-8 h-8 text-gold absolute bottom-2 left-2 opacity-80 -rotate-90" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.79086 3.79086 2 6 2H30M6 26V10C6 7.79086 7.79086 6 10 6H26" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg class="w-8 h-8 text-gold absolute bottom-2 right-2 opacity-80 rotate-180" viewBox="0 0 32 32" fill="none"><path d="M2 30V6C2 3.79086 3.79086 2 6 2H30M6 26V10C6 7.79086 7.79086 6 10 6H26" stroke="currentColor" stroke-width="1.5"/></svg>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- 左側文案 -->
+          <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-gold/50 bg-obsidian/80 text-gold text-xs tracking-widest">
+              <span>大學生選餐救星</span>
+              <span>•</span>
+              <span>3秒終結選餐困難</span>
+            </div>
+            
+            <h2 class="font-serif font-black text-3xl sm:text-4xl md:text-5xl leading-tight tracking-wide">
+              <span class="gold-gradient-text">中午下課不知道吃什麼？</span><br/>
+              <span class="text-[#F5F0E6] text-2xl sm:text-3xl md:text-4xl mt-2 block">讓「阿嘟」幫你開盲盒！</span>
+            </h2>
+
+            <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+              省下多餘的平台費用，成就日常最實在的享受。自訂主食、口味與忌口條件，一鍵開啟校園周邊巷弄美食盲盒，驚喜開箱絕不踩雷。
+            </p>
+
+            <!-- 配送地址模擬欄 -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-xl mx-auto lg:mx-0 pt-2">
+              <div class="flex-1 flex items-center gap-2.5 bg-obsidian border border-gold/40 rounded-lg px-3.5 py-2.5">
+                <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <select id="delivery-location" class="bg-transparent text-sm text-stone-200 focus:outline-none w-full cursor-pointer">
+                  <option value="學生活動中心 1F 門口 (約 20 分鐘送達)" class="bg-obsidian">學生活動中心 1F 門口 (約 20 分鐘送達)</option>
+                  <option value="男/女生宿舍交誼廳外圍 (約 18 分鐘送達)" class="bg-obsidian">男/女生宿舍交誼廳外圍 (約 18 分鐘送達)</option>
+                  <option value="管理學院一樓穿堂取餐區 (約 22 分鐘送達)" class="bg-obsidian">管理學院一樓穿堂取餐區 (約 22 分鐘送達)</option>
+                  <option value="校門口湖說八道專屬面交點 (約 15 分鐘送達)" class="bg-obsidian">校門口湖說八道專屬面交點 (約 15 分鐘送達)</option>
+                </select>
+              </div>
+              <button onclick="scrollToSection('blindbox-section')" class="btn-gold px-6 py-2.5 rounded-lg text-sm sm:text-base tracking-wider whitespace-nowrap flex items-center justify-center gap-2">
+                <span>🎁 立即盲抽選餐</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 右側阿嘟吉祥物 + 黑金盲盒視覺 -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+              <!-- 光暈底座 -->
+              <div class="absolute bottom-2 w-52 h-12 rounded-[100%] bg-gradient-to-r from-gold-dark via-gold to-gold-dark opacity-30 blur-md"></div>
+              <div class="absolute bottom-4 w-48 h-8 rounded-[100%] border border-gold/60 bg-gradient-to-b from-[#3B3018] to-[#1A160D]"></div>
+
+              <!-- 吉祥物「阿嘟」原創細緻 SVG -->
+              <svg class="w-56 h-56 adu-float relative z-10 drop-shadow-[0_12px_20px_rgba(212,175,55,0.28)]" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="aduBody" cx="45%" cy="35%" r="60%">
+                    <stop offset="0%" stop-color="#4A463E"/>
+                    <stop offset="55%" stop-color="#22201C"/>
+                    <stop offset="100%" stop-color="#12110E"/>
+                  </radialGradient>
+                  <radialGradient id="aduGlow" cx="50%" cy="85%" r="55%">
+                    <stop offset="0%" stop-color="#F3E5AB" stop-opacity="0.75"/>
+                    <stop offset="60%" stop-color="#D4AF37" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#F7E9B7"/>
+                    <stop offset="50%" stop-color="#D4AF37"/>
+                    <stop offset="100%" stop-color="#8C6B23"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- 問號漂浮裝飾 -->
+                <text x="32" y="65" fill="#D4AF37" font-family="serif" font-weight="bold" font-size="24" opacity="0.85">?</text>
+                <text x="192" y="58" fill="#F3E5AB" font-family="serif" font-weight="bold" font-size="26" opacity="0.9">?</text>
+
+                <!-- 阿嘟水滴圓潤身體 -->
+                <path d="M120 38C152 38 175 72 182 115C189 156 178 188 148 194C138 196 132 188 120 188C108 188 102 196 92 194C62 188 51 156 58 115C65 72 88 38 120 38Z" fill="url(#aduBody)" stroke="#D4AF37" stroke-width="1.5"/>
+                <!-- 身體星光金粉漸層 -->
+                <path d="M120 38C152 38 175 72 182 115C189 156 178 188 148 194C138 196 132 188 120 188C108 188 102 196 92 194C62 188 51 156 58 115C65 72 88 38 120 38Z" fill="url(#aduGlow)"/>
+
+                <!-- 外送飛翼安全帽 -->
+                <path d="M76 74C78 46 97 30 120 30C143 30 162 46 164 74C148 67 92 67 76 74Z" fill="#181714" stroke="url(#goldMetal)" stroke-width="2"/>
+                <path d="M113 30H127V68H113V30Z" fill="url(#goldMetal)"/>
+                <!-- 安全帽小翅膀 -->
+                <path d="M161 56C174 48 184 52 186 58C178 60 172 62 163 65Z" fill="url(#goldMetal)"/>
+                <path d="M79 56C66 48 56 52 54 58C62 60 68 62 77 65Z" fill="url(#goldMetal)"/>
+
+                <!-- 可愛大眼睛與腮紅 -->
+                <circle cx="101" cy="96" r="7" fill="#111"/>
+                <circle cx="99" cy="94" r="2.5" fill="#FFF"/>
+                <circle cx="139" cy="96" r="7" fill="#111"/>
+                <circle cx="137" cy="94" r="2.5" fill="#FFF"/>
+                <ellipse cx="90" cy="105" rx="6" ry="3.5" fill="#D4AF37" opacity="0.45"/>
+                <ellipse cx="150" cy="105" rx="6" ry="3.5" fill="#D4AF37" opacity="0.45"/>
+                <!-- 微笑嘴巴 -->
+                <path d="M114 103C117 108 123 108 126 103" stroke="#F3E5AB" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- 左右小手捧著金色盲盒 -->
+                <path d="M62 128C48 132 48 148 66 150" fill="#2A2722" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M178 128C192 132 192 148 174 150" fill="#2A2722" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/>
+
+                <!-- 手中發光盲抽禮盒 -->
+                <g transform="translate(88, 124)">
+                  <rect x="0" y="12" width="64" height="46" rx="4" fill="#1B1915" stroke="url(#goldMetal)" stroke-width="2"/>
+                  <rect x="-3" y="6" width="70" height="10" rx="2" fill="#26231C" stroke="url(#goldMetal)" stroke-width="1.8"/>
+                  <rect x="27" y="6" width="10" height="52" fill="url(#goldMetal)"/>
+                  <path d="M32 6C24 -4 14 0 22 6H32ZM32 6C40 -4 50 0 42 6H32Z" fill="url(#goldMetal)"/>
+                </g>
+
+                <!-- 閃亮星芒 -->
+                <circle cx="78" cy="160" r="2" fill="#FFF"/>
+                <circle cx="164" cy="155" r="2.5" fill="#F3E5AB"/>
+                <circle cx="120" cy="195" r="1.8" fill="#F3E5AB"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部四大核心賣點橫幅 (還原 KV 底部橫幅) -->
+        <div class="mt-8 pt-4 border-t border-gold/40 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs sm:text-sm font-medium text-gold-light tracking-wider">
+          <div class="bg-obsidian/70 py-2 px-3 rounded border border-gold/25">獨家低價平台服務費</div>
+          <div class="bg-obsidian/70 py-2 px-3 rounded border border-gold/25">選擇困難專用盲抽機制</div>
+          <div class="bg-obsidian/70 py-2 px-3 rounded border border-gold/25">百元有找銅板價專區</div>
+          <div class="bg-obsidian/70 py-2 px-3 rounded border border-gold/25">學生證專屬超值優惠</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心功能一：【盲抽盒選餐】阿嘟幫你挑！ -->
+  <section id="blindbox-section" class="py-12 md:py-16 px-4 sm:px-6 lg:px-8 border-t border-gold/20 bg-charcoal/40">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs tracking-[0.25em] text-gold uppercase">Mystery Meal Box</span>
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl md:text-4xl gold-gradient-text mt-1">
+          【盲抽盒選餐】先篩選、再盲抽，驚喜開箱不踩雷
+        </h3>
+        <p class="text-stone-400 text-sm mt-2">自訂主食、口味與忌口條件，點選任一款幸運盲盒，讓阿嘟為你揭曉今日餐點！</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- 左側：3秒偏好篩選器 -->
+        <div class="lg:col-span-5 gold-card rounded-xl p-6 space-y-6">
+          <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+            <h4 class="font-serif font-bold text-lg text-gold-light flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gold text-obsidian text-xs font-black flex items-center justify-center">1</span>
+              篩選偏好設定
+            </h4>
+            <button onclick="resetPreferences()" class="text-xs text-stone-400 hover:text-gold underline">重設條件</button>
+          </div>
+
+          <!-- 主食選擇 -->
+          <div>
+            <label class="block text-xs text-gold-muted tracking-wider mb-2.5">想吃什麼主食？（可多選，不選代表皆可）</label>
+            <div class="flex flex-wrap gap-2" id="filter-staple">
+              <button type="button" data-val="飯" onclick="toggleChip(this, 'staple')" class="chip-btn active px-3.5 py-1.5 rounded-full text-xs border border-gold bg-gold/20 text-gold-light font-medium transition">🍚 香噴噴米飯</button>
+              <button type="button" data-val="麵" onclick="toggleChip(this, 'staple')" class="chip-btn active px-3.5 py-1.5 rounded-full text-xs border border-gold bg-gold/20 text-gold-light font-medium transition">🍜 Q彈麵食</button>
+              <button type="button" data-val="小吃" onclick="toggleChip(this, 'staple')" class="chip-btn active px-3.5 py-1.5 rounded-full text-xs border border-gold bg-gold/20 text-gold-light font-medium transition">🥟 巷弄小吃/炸物</button>
+            </div>
+          </div>
+
+          <!-- 口味選擇 -->
+          <div>
+            <label class="block text-xs text-gold-muted tracking-wider mb-2.5">今日口味傾向？</label>
+            <div class="flex flex-wrap gap-2" id="filter-flavor">
+              <button type="button" data-val="鹹香" onclick="toggleChip(this, 'flavor')" class="chip-btn active px-3.5 py-1.5 rounded-full text-xs border border-gold bg-gold/20 text-gold-light font-medium transition">🥢 經典鹹香</button>
+              <button type="button" data-val="香辣" onclick="toggleChip(this, 'flavor')" class="chip-btn px-3.5 py-1.5 rounded-full text-xs border border-gold/35 bg-obsidian text-stone-300 hover:border-gold transition">🌶️ 過癮香辣</button>
+              <button type="button" data-val="清爽" onclick="toggleChip(this, 'flavor')" class="chip-btn active px-3.5 py-1.5 rounded-full text-xs border border-gold bg-gold/20 text-gold-light font-medium transition">🍃 清爽無負擔</button>
+            </div>
+          </div>
+
+          <!-- 忌口排除（絕不踩雷關鍵） -->
+          <div>
+            <label class="block text-xs text-gold-muted tracking-wider mb-2.5">絕對不吃（系統將自動避開）：</label>
+            <div class="flex flex-wrap gap-2" id="filter-avoid">
+              <button type="button" data-val="香菜" onclick="toggleChip(this, 'avoid')" class="chip-btn active px-3 py-1.5 rounded-full text-xs border border-red-400/70 bg-red-950/40 text-red-200 font-medium transition">🌿 不吃香菜</button>
+              <button type="button" data-val="辣" onclick="toggleChip(this, 'avoid')" class="chip-btn px-3 py-1.5 rounded-full text-xs border border-gold/30 bg-obsidian text-stone-400 hover:border-gold transition">🔥 不吃辣</button>
+              <button type="button" data-val="牛肉" onclick="toggleChip(this, 'avoid')" class="chip-btn px-3 py-1.5 rounded-full text-xs border border-gold/30 bg-obsidian text-stone-400 hover:border-gold transition">🐄 不吃牛肉</button>
+              <button type="button" data-val="蔥蒜" onclick="toggleChip(this, 'avoid')" class="chip-btn px-3 py-1.5 rounded-full text-xs border border-gold/30 bg-obsidian text-stone-400 hover:border-gold transition">🧅 不吃蔥蒜</button>
+              <button type="button" data-val="海鮮" onclick="toggleChip(this, 'avoid')" class="chip-btn px-3 py-1.5 rounded-full text-xs border border-gold/30 bg-obsidian text-stone-400 hover:border-gold transition">🦐 不吃海鮮</button>
+            </div>
+          </div>
+
+          <!-- 預算上限滑桿 -->
+          <div>
+            <div class="flex justify-between text-xs mb-2">
+              <span class="text-gold-muted">單人套餐預算上限（含主餐＋飲品/小點）</span>
+              <span class="text-gold font-bold text-sm">$<span id="budget-display">120</span> 元以內</span>
+            </div>
+            <input type="range" id="budget-slider" min="75" max="180" step="5" value="120" oninput="document.getElementById('budget-display').textContent = this.value" class="w-full accent-[#D4AF37] cursor-pointer bg-obsidian h-2 rounded-lg">
+            <div class="flex justify-between text-[10px] text-stone-500 mt-1">
+              <span>$75 銅板極限</span>
+              <span>$120 學生日常</span>
+              <span>$180 豪華加菜</span>
+            </div>
+          </div>
+
+          <div class="bg-obsidian/80 border border-gold/25 rounded-lg p-3 text-xs text-stone-300 flex items-center gap-2.5">
+            <span class="text-gold text-base">✓</span>
+            <span>已依您的偏好即時篩選校園周邊 <strong id="matched-pool-count" class="text-gold">10</strong> 組嚴選合作套餐</span>
+          </div>
+        </div>
+
+        <!-- 右側：4款精緻盲盒選擇與開箱舞台 -->
+        <div class="lg:col-span-7 gold-card rounded-xl p-6">
+          <div class="flex items-center justify-between border-b border-gold/25 pb-3 mb-5">
+            <h4 class="font-serif font-bold text-lg text-gold-light flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-gold text-obsidian text-xs font-black flex items-center justify-center">2</span>
+              選擇你的幸運盲盒
+            </h4>
+            <span class="text-xs text-gold-muted">點擊任一盲盒或下方按鈕開箱</span>
+          </div>
+
+          <!-- 4款盲盒網格 -->
+          <div id="boxes-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 mb-6">
+            <!-- 盲盒 1 -->
+            <button onclick="openBlindBox(0)" class="blind-box-card group relative bg-obsidian border border-gold/40 hover:border-gold rounded-xl p-4 flex flex-col items-center text-center transition-all hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(212,175,55,0.25)]">
+              <div class="w-16 h-16 mb-2 flex items-center justify-center relative">
+                <svg class="w-14 h-14 group-hover:scale-110 transition-transform" viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="22" width="44" height="32" rx="3" fill="#1C1A16" stroke="#D4AF37" stroke-width="2"/>
+                  <rect x="7" y="16" width="50" height="8" rx="2" fill="#2A261E" stroke="#D4AF37" stroke-width="2"/>
+                  <rect x="28" y="16" width="8" height="38" fill="#D4AF37"/>
+                  <path d="M32 16C25 8 17 11 24 16H32ZM32 16C39 8 47 11 40 16H32Z" fill="#F3E5AB"/>
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-gold-light">星辰羅盤盒</span>
+              <span class="text-[10px] text-stone-400 mt-0.5">人氣招牌推薦</span>
+            </button>
+
+            <!-- 盲盒 2 -->
+            <button onclick="openBlindBox(1)" class="blind-box-card group relative bg-obsidian border border-gold/40 hover:border-gold rounded-xl p-4 flex flex-col items-center text-center transition-all hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(212,175,55,0.25)]">
+              <div class="w-16 h-16 mb-2 flex items-center justify-center">
+                <svg class="w-14 h-14 group-hover:scale-110 transition-transform" viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="22" width="44" height="32" rx="3" fill="#1C1A16" stroke="#D4AF37" stroke-width="2"/>
+                  <rect x="7" y="16" width="50" height="8" rx="2" fill="#2A261E" stroke="#D4AF37" stroke-width="2"/>
+                  <circle cx="32" cy="38" r="7" fill="#D4AF37"/>
+                  <text x="32" y="41" text-anchor="middle" fill="#12110E" font-size="10" font-weight="bold">?</text>
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-gold-light">巷弄秘寶盒</span>
+              <span class="text-[10px] text-stone-400 mt-0.5">在地老店精選</span>
+            </button>
+
+            <!-- 盲盒 3 -->
+            <button onclick="openBlindBox(2)" class="blind-box-card group relative bg-obsidian border border-gold/40 hover:border-gold rounded-xl p-4 flex flex-col items-center text-center transition-all hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(212,175,55,0.25)]">
+              <div class="w-16 h-16 mb-2 flex items-center justify-center">
+                <svg class="w-14 h-14 group-hover:scale-110 transition-transform" viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="22" width="44" height="32" rx="3" fill="#1C1A16" stroke="#D4AF37" stroke-width="2"/>
+                  <rect x="7" y="16" width="50" height="8" rx="2" fill="#2A261E" stroke="#D4AF37" stroke-width="2"/>
+                  <path d="M10 22L54 54M54 22L10 54" stroke="#D4AF37" stroke-width="1.2" opacity="0.5"/>
+                  <rect x="28" y="16" width="8" height="38" fill="#B59449"/>
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-gold-light">銅板驚喜盒</span>
+              <span class="text-[10px] text-stone-400 mt-0.5">高CP值飽足系</span>
+            </button>
+
+            <!-- 盲盒 4 -->
+            <button onclick="openBlindBox(3)" class="blind-box-card group relative bg-obsidian border border-gold/40 hover:border-gold rounded-xl p-4 flex flex-col items-center text-center transition-all hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(212,175,55,0.25)]">
+              <div class="w-16 h-16 mb-2 flex items-center justify-center">
+                <svg class="w-14 h-14 group-hover:scale-110 transition-transform" viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="22" width="44" height="32" rx="3" fill="#1C1A16" stroke="#D4AF37" stroke-width="2"/>
+                  <rect x="7" y="16" width="50" height="8" rx="2" fill="#2A261E" stroke="#D4AF37" stroke-width="2"/>
+                  <polygon points="32,26 35,34 43,34 37,39 39,47 32,42 25,47 27,39 21,34 29,34" fill="#F3E5AB"/>
+                </svg>
+              </div>
+              <span class="text-xs font-bold text-gold-light">阿嘟特調盒</span>
+              <span class="text-[10px] text-stone-400 mt-0.5">主餐＋飲品絕配</span>
+            </button>
+          </div>
+
+          <!-- 開箱結果展示區 -->
+          <div id="blindbox-result-area" class="bg-obsidian/90 border border-gold/35 rounded-xl p-5 min-h-[190px] flex flex-col justify-center items-center text-center relative overflow-hidden">
+            <div id="blindbox-placeholder" class="space-y-2">
+              <p class="text-gold-light font-serif text-base">✨ 準備好揭曉今日美味了嗎？</p>
+              <p class="text-xs text-stone-400">店家現點現做，熱騰騰美味直送校門口與宿舍區</p>
+            </div>
+
+            <!-- 開箱揭曉內容 (預設隱藏) -->
+            <div id="blindbox-revealed" class="hidden w-full text-left reveal-anim">
+              <div class="flex flex-col sm:flex-row items-center gap-5">
+                <div id="revealed-emoji" class="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#2B2518] to-[#141310] border border-gold flex items-center justify-center text-5xl shrink-0 shadow-[0_0_25px_rgba(212,175,55,0.3)]">
+                  🍱
+                </div>
+                <div class="flex-1 space-y-1.5 text-center sm:text-left">
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <span class="px-2.5 py-0.5 rounded bg-gold text-obsidian text-[11px] font-black">🎉 盲抽開箱成功</span>
+                    <span id="revealed-store" class="text-xs text-gold-muted">合作店家：老地方傳統滷肉飯</span>
+                  </div>
+                  <h5 id="revealed-title" class="font-serif font-bold text-xl text-gold-light">
+                    [巷弄招牌] 滷肉飯 + 貢丸湯 + 凍檸茶
+                  </h5>
+                  <p id="revealed-desc" class="text-xs text-stone-300 leading-relaxed">
+                    秘製手切滷肉肥而不膩，搭配手工彈牙貢丸湯與清爽凍檸茶，已自動避開您的忌口條件！
+                  </p>
+                  <div class="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-4">
+                    <div>
+                      <span class="text-xs text-stone-400 line-through mr-1.5" id="revealed-orig-price">$115</span>
+                      <span class="text-xl font-bold text-gold">$<span id="revealed-price">89</span></span>
+                    </div>
+                    <button id="add-revealed-btn" class="btn-gold px-5 py-2 rounded-lg text-xs sm:text-sm">
+                      + 加入外送袋
+                    </button>
+                    <button onclick="openBlindBox(Math.floor(Math.random()*4))" class="px-3.5 py-2 rounded-lg border border-gold/40 hover:border-gold text-xs text-gold-light transition">
+                      ↻ 再抽一次
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部一鍵開抽大按鈕 -->
+          <button onclick="openBlindBox(Math.floor(Math.random()*4))" class="w-full mt-5 btn-gold py-3.5 rounded-xl text-base tracking-widest flex flex-col items-center justify-center">
+            <span>🎁 一鍵開抽盲盒 🎁</span>
+            <span class="text-[11px] font-normal opacity-90 mt-0.5">依偏好隨機開箱 ｜ 驚喜即刻揭曉</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心功能二：【銅板價專區】百元有找，不砸荷包也飽足 -->
+  <section id="coin-zone" class="py-12 md:py-16 px-4 sm:px-6 lg:px-8 border-t border-gold/20">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs tracking-[0.25em] text-gold uppercase">Budget Friendly Selection</span>
+          <h3 class="font-serif font-bold text-2xl sm:text-3xl gold-gradient-text mt-1">
+            【銅板價專區】嚴選周邊巷弄小吃，百元有找也飽足
+          </h3>
+        </div>
+        <!-- 分類篩選按鈕 -->
+        <div class="flex flex-wrap gap-2" id="menu-category-tabs">
+          <button onclick="filterMenu('all', this)" class="menu-tab active px-4 py-1.5 rounded-full text-xs border border-gold bg-gold text-obsidian font-bold transition">全部美食</button>
+          <button onclick="filterMenu('coin', this)" class="menu-tab px-4 py-1.5 rounded-full text-xs border border-gold/40 text-gold-light hover:border-gold transition">🪙 $85以下銅板區</button>
+          <button onclick="filterMenu('飯', this)" class="menu-tab px-4 py-1.5 rounded-full text-xs border border-gold/40 text-gold-light hover:border-gold transition">🍚 飯食類</button>
+          <button onclick="filterMenu('麵', this)" class="menu-tab px-4 py-1.5 rounded-full text-xs border border-gold/40 text-gold-light hover:border-gold transition">🍜 麵食類</button>
+          <button onclick="filterMenu('小吃', this)" class="menu-tab px-4 py-1.5 rounded-full text-xs border border-gold/40 text-gold-light hover:border-gold transition">🧋 小吃飲品</button>
+        </div>
+      </div>
+
+      <!-- 餐點卡片網格 (由 JS 動態渲染) -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- JS 自動生成 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心功能三：【學生省錢攻略】低負擔費率 & 週五免運 -->
+  <section id="student-perks" class="py-12 md:py-16 px-4 sm:px-6 lg:px-8 border-t border-gold/20 bg-charcoal/50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs tracking-[0.25em] text-gold uppercase">Low Burden, High Reward</span>
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl gold-gradient-text mt-1">
+          【低負擔篇】學生證就是你的省錢通行證！
+        </h3>
+        <p class="text-stone-400 text-sm mt-2">不為多餘平台費用買單，多重福利疊加，專為大學生與小資族打造</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 卡片 1：學生證專屬優惠 -->
+        <div class="gold-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-lg bg-gold/15 border border-gold/50 flex items-center justify-center text-2xl mb-4">🎓</div>
+            <h4 class="font-serif font-bold text-xl text-gold-light mb-2">學生證專屬 85 折</h4>
+            <p class="text-xs text-stone-300 leading-relaxed mb-4">
+              認證大專院校學生證，每筆訂單即享餐點金額 <strong class="text-gold">85 折優惠</strong>，月底吃土也能輕鬆點餐。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-gold/20 flex items-center justify-between">
+            <span id="student-status-label" class="text-xs text-emerald-400 font-medium">● 已啟用學生證優惠</span>
+            <button onclick="toggleStudentDiscount()" id="student-toggle-btn" class="px-3 py-1 rounded text-xs border border-gold text-gold hover:bg-gold hover:text-obsidian transition">
+              切換狀態
+            </button>
+          </div>
+        </div>
+
+        <!-- 卡片 2：週五免運日 -->
+        <div class="gold-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-lg bg-gold/15 border border-gold/50 flex items-center justify-center text-2xl mb-4">🛵</div>
+            <h4 class="font-serif font-bold text-xl text-gold-light mb-2">週五全站免運日</h4>
+            <p class="text-xs text-stone-300 leading-relaxed mb-4">
+              每週五下課聚餐首選！全站合作店家不限金額 <strong class="text-gold">免收 $30 外送運費</strong>，可與學生證折扣疊加使用。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-gold/20 flex items-center justify-between">
+            <span id="friday-status-label" class="text-xs text-emerald-400 font-medium">● 已套用週五免運券</span>
+            <button onclick="toggleFridayFree()" id="friday-toggle-btn" class="px-3 py-1 rounded text-xs border border-gold text-gold hover:bg-gold hover:text-obsidian transition">
+              切換狀態
+            </button>
+          </div>
+        </div>
+
+        <!-- 卡片 3：獨家低價服務費透明明細 -->
+        <div class="gold-card rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-lg bg-gold/15 border border-gold/50 flex items-center justify-center text-2xl mb-4">🧾</div>
+            <h4 class="font-serif font-bold text-xl text-gold-light mb-2">獨家銅板平台服務費</h4>
+            <p class="text-xs text-stone-300 leading-relaxed mb-4">
+              拒絕動輒 15%~20% 的高額隱藏抽成！湖說八道堅持 <strong class="text-gold">單筆僅收 $5 服務費</strong>，明細透明有感省錢。
+            </p>
+          </div>
+          <div class="bg-obsidian/80 rounded-lg p-3 border border-gold/25 text-xs space-y-1">
+            <div class="flex justify-between text-stone-400">
+              <span>一般外送平台服務費</span>
+              <span class="line-through">$25 ~ $45</span>
+            </div>
+            <div class="flex justify-between text-gold font-bold">
+              <span>湖說八道專屬服務費</span>
+              <span>均一價 $5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心功能四：【阿嘟集點卡 & 實體兌換券】開箱與回購體驗 -->
+  <section id="stamp-card-section" class="py-12 md:py-16 px-4 sm:px-6 lg:px-8 border-t border-gold/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs tracking-[0.25em] text-gold uppercase">Loyalty & Offline Redemption</span>
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl gold-gradient-text mt-1">
+          完食集點賺回饋 × 免費兌換合作店家招牌美食
+        </h3>
+        <p class="text-stone-400 text-sm mt-2">每次完成盲抽外送訂單累積 1 點，集滿 6 點直接兌換「老地方傳統滷肉飯」實體產品！</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- 左側：阿嘟數位集點卡 -->
+        <div class="lg:col-span-6 gold-border-frame bg-charcoal p-6 sm:p-8 rounded-xl">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-xs text-gold-muted tracking-widest">湖說八道會員專屬</span>
+              <h4 class="font-serif font-bold text-2xl text-gold-light">阿嘟集點卡</h4>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-stone-400">目前進度</span>
+              <div class="text-2xl font-serif font-black text-gold"><span id="stamp-count-display">5</span> / 6 點</div>
+            </div>
+          </div>
+
+          <!-- 6格印章網格 -->
+          <div id="stamps-grid" class="grid grid-cols-3 gap-4 my-6">
+            <!-- JS 動態生成 6 個印章位 -->
+          </div>
+
+          <!-- 進度條 -->
+          <div class="w-full bg-obsidian h-2.5 rounded-full overflow-hidden border border-gold/30 mb-4">
+            <div id="stamp-progress-bar" class="bg-gradient-to-r from-gold-dark via-gold to-gold-light h-full transition-all duration-500" style="width: 83.3%;"></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+            <p id="stamp-hint-text" class="text-xs text-gold-light">🔥 再完成 <strong>1 筆</strong> 訂單即可免費兌換招牌滷肉飯！</p>
+            <button onclick="addSimulatedStamp()" class="px-4 py-2 rounded-lg border border-gold/60 hover:bg-gold hover:text-obsidian text-xs text-gold font-medium transition whitespace-nowrap">
+              + 模擬完成訂單蓋章
+            </button>
+          </div>
+        </div>
+
+        <!-- 右側：合作店家實體兌換券 -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="voucher-ticket rounded-xl p-6 sm:p-7 shadow-[0_10px_30px_rgba(212,175,55,0.2)] border border-[#FFF2C2]">
+            <div class="border-2 border-[#161410]/40 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="space-y-1.5 text-center sm:text-left">
+                <div class="inline-block px-2.5 py-0.5 bg-[#161410] text-gold text-[11px] font-bold tracking-widest rounded">
+                  合作店家實體兌換券
+                </div>
+                <h5 class="font-serif font-black text-xl sm:text-2xl text-[#161410]">
+                  【巷弄美食兌換券】
+                </h5>
+                <ul class="text-xs text-[#242018] font-medium space-y-1 pt-1">
+                  <li>• 合作店家：<strong>老地方傳統滷肉飯</strong></li>
+                  <li>• 兌換品項：<strong>招牌香菇滷肉飯 乙份</strong></li>
+                  <li>• 兌換條件：集滿 6 點免費兌換（限到店內用或外帶核銷）</li>
+                </ul>
+              </div>
+
+              <!-- 右側核銷 QR / 按鈕區 -->
+              <div class="flex flex-col items-center justify-center border-t sm:border-t-0 sm:border-l border-dashed border-[#161410]/40 pt-4 sm:pt-0 sm:pl-5 shrink-0">
+                <div id="voucher-qr-box" class="w-20 h-20 bg-[#161410] text-gold p-2 rounded-lg flex flex-col items-center justify-center mb-2">
+                  <!-- 簡易風格化 QR SVG -->
+                  <svg class="w-12 h-12" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm11-2h2v2h-2v-2zm3 0h2v5h-5v-2h3v-3zm-5 3h2v4h-2v-4zm5 2h2v2h-2v-2z"/>
+                  </svg>
+                  <span class="text-[8px] tracking-tighter mt-0.5">HSBD-8826</span>
+                </div>
+                <button id="redeem-voucher-btn" onclick="redeemVoucher()" disabled class="px-3.5 py-1.5 rounded bg-[#161410]/40 text-[#161410]/60 text-xs font-bold cursor-not-allowed transition">
+                  尚差 1 點解鎖
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 線下實體接觸點說明條 (還原圖8概念) -->
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-cardbg border border-gold/25 rounded-lg p-3.5">
+              <div class="text-gold font-bold mb-1">🏪 合作店家專屬取餐標誌</div>
+              <p class="text-stone-400 text-[11px]">櫃檯張貼「湖說八道外送取餐處」黑金識別貼紙，快速核對不擁擠。</p>
+            </div>
+            <div class="bg-cardbg border border-gold/25 rounded-lg p-3.5">
+              <div class="text-gold font-bold mb-1">🛵 專屬黑金保溫箱識別</div>
+              <p class="text-stone-400 text-[11px]">印有阿嘟與品牌 LOGO，校門口與宿舍區面交一眼認出。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="mt-auto bg-obsidian border-t border-gold/30 py-8 px-4 text-center text-xs text-stone-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-serif font-bold text-gold text-base">湖說八道外送平台</span>
+        <span>|</span>
+        <span>少負擔，多回饋</span>
+      </div>
+      <p>專為大專院校學生設計的美食盲抽外送服務 · 合作店家持續招募中</p>
+    </div>
+  </footer>
+
+  <!-- 側邊滑出式結帳外送袋 Drawer (還原圖7結帳體驗) -->
+  <div id="cart-drawer-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-charcoal border-l border-gold/50 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <!-- 結帳頂部 -->
+    <div class="p-5 border-b border-gold/30 flex items-center justify-between bg-obsidian">
+      <div class="flex items-center gap-2">
+        <span class="text-gold text-lg">🛍️</span>
+        <h3 class="font-serif font-bold text-lg text-gold-light">結帳明細與外送袋</h3>
+      </div>
+      <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full border border-gold/30 text-stone-300 hover:text-gold flex items-center justify-center">✕</button>
+    </div>
+
+    <!-- 配送地點摘要 -->
+    <div class="px-5 py-3 bg-[#1E1C16] border-b border-gold/20 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2 text-stone-200">
+        <span class="text-gold">📍</span>
+        <span id="drawer-location-text">學生活動中心 1F 門口 (約 20 分鐘送達)</span>
+      </div>
+    </div>
+
+    <!-- 購物車商品清單 -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- JS 動態生成 -->
+    </div>
+
+    <!-- 優惠疊加與透明費用明細 -->
+    <div class="p-5 bg-obsidian border-t border-gold/35 space-y-3">
+      <!-- 優惠開關 -->
+      <div class="space-y-2">
+        <label class="flex items-center justify-between p-2.5 rounded-lg border border-gold/35 bg-cardbg cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <span class="text-base">🎓</span>
+            <div>
+              <div class="text-xs font-bold text-gold-light">【學生證專屬優惠】85 折</div>
+              <div class="text-[10px] text-stone-400">已認證大專院校學生證折扣</div>
+            </div>
+          </div>
+          <input type="checkbox" id="drawer-student-check" checked onchange="syncDiscountFromDrawer()" class="w-4 h-4 accent-[#D4AF37]">
+        </label>
+
+        <label class="flex items-center justify-between p-2.5 rounded-lg border border-gold/35 bg-cardbg cursor-pointer">
+          <div class="flex items-center gap-2.5">
+            <span class="text-base">🛵</span>
+            <div>
+              <div class="text-xs font-bold text-gold-light">【週五免運日】免收 $30 運費</div>
+              <div class="text-[10px] text-stone-400">每週五全站免運費優惠</div>
+            </div>
+          </div>
+          <input type="checkbox" id="drawer-friday-check" checked onchange="syncDiscountFromDrawer()" class="w-4 h-4 accent-[#D4AF37]">
+        </label>
+      </div>
+
+      <!-- 金額試算 -->
+      <div class="text-xs space-y-1.5 pt-2 border-t border-gold/20 text-stone-300">
+        <div class="flex justify-between">
+          <span>餐點小計</span>
+          <span>$<span id="bill-subtotal">0</span></span>
+        </div>
+        <div class="flex justify-between">
+          <span>獨家低價平台服務費</span>
+          <span class="text-gold">$<span id="bill-service">5</span></span>
+        </div>
+        <div class="flex justify-between">
+          <span>外送運費</span>
+          <span id="bill-delivery">$0 (週五免運)</span>
+        </div>
+        <div class="flex justify-between text-emerald-400">
+          <span>學生證專屬折抵 (85折)</span>
+          <span>-$<span id="bill-discount">0</span></span>
+        </div>
+        <div class="flex justify-between items-baseline pt-2 border-t border-gold/30">
+          <div>
+            <span class="text-sm font-bold text-gold-light">實付總額</span>
+            <span class="block text-[10px] text-emerald-400" id="bill-saved-badge">已為您省下 $0！</span>
+          </div>
+          <span class="font-serif font-black text-2xl text-gold">$<span id="bill-total">0</span></span>
+        </div>
+      </div>
+
+      <button onclick="checkoutOrder()" id="checkout-btn" class="w-full btn-gold py-3 rounded-xl text-sm tracking-wider">
+        確認付款下單（立即配送 · 累積 1 點）
+      </button>
+    </div>
+  </aside>
+
+  <!-- 下單成功 & 即時外送狀態追蹤 Modal -->
+  <div id="order-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="gold-border-frame bg-charcoal max-w-md w-full rounded-xl p-6 text-center space-y-4 reveal-anim">
+      <div class="w-16 h-16 mx-auto rounded-full bg-gold/20 border border-gold flex items-center justify-center text-3xl">
+        🛵
+      </div>
+      <h4 class="font-serif font-bold text-2xl gold-gradient-text">訂單已送出！阿嘟正在火速配送中</h4>
+      <p class="text-xs text-stone-300 leading-relaxed">
+        合作店家已接單現做，外送員正背著「湖說八道黑金保溫箱」前往 <strong id="modal-location" class="text-gold-light">學生活動中心</strong>！
+      </p>
+
+      <!-- 模擬外送進度條 -->
+      <div class="bg-obsidian border border-gold/30 rounded-lg p-4 text-left space-y-3">
+        <div class="flex justify-between text-xs font-bold text-gold">
+          <span id="delivery-step-text">1. 店家現點現做中...</span>
+          <span id="delivery-eta">預計 18 分鐘</span>
+        </div>
+        <div class="w-full bg-charcoal h-2 rounded-full overflow-hidden">
+          <div id="delivery-progress" class="bg-gold h-full transition-all duration-700" style="width: 35%;"></div>
+        </div>
+        <div class="text-[11px] text-emerald-400 flex items-center gap-1.5">
+          <span>★</span>
+          <span>本次訂單已為您的「阿嘟集點卡」增加 <strong>+1 點</strong>！</span>
+        </div>
+      </div>
+
+      <button onclick="closeOrderModal()" class="w-full btn-gold py-2.5 rounded-lg text-sm">
+        太棒了！查看我的集點卡
+      </button>
+    </div>
+  </div>
+
+  <!-- 浮動 Toast 提示 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-obsidian border border-gold text-gold-light px-5 py-2.5 rounded-full text-xs shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+    <span class="text-gold">✦</span>
+    <span id="toast-msg">已加入外送袋</span>
+  </div>
+
+  <script>
+    // ================= 1. 合作店家與銅板價美食資料庫 =================
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        name: '招牌香菇滷肉飯 + 貢丸湯 + 凍檸茶',
+        store: '老地方傳統滷肉飯',
+        price: 89,
+        origPrice: 115,
+        staple: '飯',
+        flavor: '鹹香',
+        tags: ['香菜'], // 預設可去香菜，若使用者選不吃香菜會自動標註客製去香菜
+        emoji: '🍚',
+        isCoin: true,
+        desc: '手切秘製滷肉搭配手工雙貢丸湯與冰涼凍檸茶，百元有找超滿足。'
+      },
+      {
+        id: 2,
+        name: '巷口紅油燃麵 + 冰鎮酸梅湯',
+        store: '巴蜀川味麵館',
+        price: 85,
+        origPrice: 105,
+        staple: '麵',
+        flavor: '香辣',
+        tags: ['辣', '蔥蒜'],
+        emoji: '🍜',
+        isCoin: true,
+        desc: '特製花椒辣油拌入Q彈細麵，附贈古早味酸梅湯解辣又開胃。'
+      },
+      {
+        id: 3,
+        name: '酥脆黃金鹽酥雞 + 珍珠鮮奶茶',
+        store: '深夜食堂炸物舖',
+        price: 95,
+        origPrice: 120,
+        staple: '小吃',
+        flavor: '鹹香',
+        tags: ['蔥蒜'],
+        emoji: '🍗',
+        isCoin: false,
+        desc: '無骨雞胸現點現炸鎖住肉汁，搭配黑糖珍珠鮮奶茶，下課療癒首選。'
+      },
+      {
+        id: 4,
+        name: '日式和風照燒雞腿丼 + 味噌湯',
+        store: '禾風校園食堂',
+        price: 110,
+        origPrice: 135,
+        staple: '飯',
+        flavor: '清爽',
+        tags: [],
+        emoji: '🍱',
+        isCoin: false,
+        desc: '厚切去骨雞腿排刷上甘甜照燒醬，搭配清爽海帶豆腐味噌湯。'
+      },
+      {
+        id: 5,
+        name: '手工高麗菜鮮肉水餃(12顆) + 酸辣湯',
+        store: '山東老麵水餃館',
+        price: 80,
+        origPrice: 100,
+        staple: '小吃',
+        flavor: '鹹香',
+        tags: ['蔥蒜'],
+        emoji: '🥟',
+        isCoin: true,
+        desc: '皮薄餡多每日現包，搭配料多實在的酸辣湯，銅板預算吃超飽。'
+      },
+      {
+        id: 6,
+        name: '清燉番茄嫩牛肉湯麵',
+        store: '牛轉乾坤麵食館',
+        price: 125,
+        origPrice: 150,
+        staple: '麵',
+        flavor: '清爽',
+        tags: ['牛肉', '香菜'],
+        emoji: '🍲',
+        isCoin: false,
+        desc: '新鮮牛番茄慢火熬煮清甜湯頭，軟嫩牛腱心入口即化。'
+      },
+      {
+        id: 7,
+        name: '炭烤秘醬雞肉串(3串) + 甜不辣 + 紅茶',
+        store: '夜色炭火串燒',
+        price: 85,
+        origPrice: 110,
+        staple: '小吃',
+        flavor: '鹹香',
+        tags: [],
+        emoji: '🍢',
+        isCoin: true,
+        desc: '獨門刷醬炭火直烤香氣十足，銅板價就能享受串燒宵夜感。'
+      },
+      {
+        id: 8,
+        name: '舒肥嫩雞胸健康藜麥餐盒',
+        store: '輕食主義沙拉吧',
+        price: 115,
+        origPrice: 140,
+        staple: '飯',
+        flavor: '清爽',
+        tags: [],
+        emoji: '🥗',
+        isCoin: false,
+        desc: '低溫烹調軟嫩雞胸肉搭配五色時蔬與紫米飯，健身與飲控族最愛。'
+      },
+      {
+        id: 9,
+        name: '鮮蝦雲吞撈麵 + 港式凍檸茶',
+        store: '維港茶餐廳',
+        price: 120,
+        origPrice: 145,
+        staple: '麵',
+        flavor: '清爽',
+        tags: ['海鮮'],
+        emoji: '🍤',
+        isCoin: false,
+        desc: '整隻鮮蝦包入薄皮雲吞，搭配道地港式生麵與黃檸檬紅茶。'
+      },
+      {
+        id: 10,
+        name: '古早味油蔥乾拌意麵 + 燙青菜',
+        store: '阿嬤的灶腳',
+        price: 75,
+        origPrice: 95,
+        staple: '麵',
+        flavor: '鹹香',
+        tags: ['蔥蒜'],
+        emoji: '🍝',
+        isCoin: true,
+        desc: '紅蔥頭慢炸豬油拌入台南意麵，附上每日現燙季節時蔬，極致省錢！'
+      }
+    ];
+
+    // ================= 2. 應用程式狀態 =================
+    let state = {
+      staples: ['飯', '麵', '小吃'],
+      flavors: ['鹹香', '清爽'],
+      avoids: ['香菜'],
+      budget: 120,
+      cart: [
+        { ...MENU_ITEMS[0], qty: 1, customNote: '已避開香菜' }
+      ],
+      studentDiscount: true,
+      fridayFreeDelivery: true,
+      stamps: 5,
+      voucherRedeemed: false
+    };
+
+    // ================= 3. 初始化頁面 =================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenu('all');
+      updateMatchedCount();
+      renderStamps();
+      updateCartUI();
+
+      // 監聽配送地點變更
+      document.getElementById('delivery-location').addEventListener('change', (e) => {
+        document.getElementById('drawer-location-text').textContent = e.target.value;
+      });
+    });
+
+    // ================= 4. 盲抽篩選與開箱邏輯 =================
+    function toggleChip(btn, category) {
+      const val = btn.dataset.val;
+      btn.classList.toggle('active');
+
+      if (category === 'avoid') {
+        if (btn.classList.contains('active')) {
+          btn.className = 'chip-btn active px-3 py-1.5 rounded-full text-xs border border-red-400/70 bg-red-950/40 text-red-200 font-medium transition';
+          if (!state.avoids.includes(val)) state.avoids.push(val);
+        } else {
+          btn.className = 'chip-btn px-3 py-1.5 rounded-full text-xs border border-gold/30 bg-obsidian text-stone-400 hover:border-gold transition';
+          state.avoids = state.avoids.filter(item => item !== val);
+        }
+      } else {
+        const listKey = category === 'staple' ? 'staples' : 'flavors';
+        if (btn.classList.contains('active')) {
+          btn.className = 'chip-btn active px-3.5 py-1.5 rounded-full text-xs border border-gold bg-gold/20 text-gold-light font-medium transition';
+          if (!state[listKey].includes(val)) state[listKey].push(val);
+        } else {
+          btn.className = 'chip-btn px-3.5 py-1.5 rounded-full text-xs border border-gold/35 bg-obsidian text-stone-300 hover:border-gold transition';
+          state[listKey] = state[listKey].filter(item => item !== val);
+        }
+      }
+      updateMatchedCount();
+    }
+
+    function resetPreferences() {
+      state.staples = ['飯', '麵', '小吃'];
+      state.flavors = ['鹹香', '香辣', '清爽'];
+      state.avoids = [];
+      state.budget = 150;
+      document.getElementById('budget-slider').value = 150;
+      document.getElementById('budget-display').textContent = 150;
+
+      document.querySelectorAll('#filter-staple .chip-btn, #filter-flavor .chip-btn').forEach(btn => {
+        btn.classList.add('active');
+        btn.className = 'chip-btn active px-3.5 py-1.5 rounded-full text-xs border border-gold bg-gold/20 text-gold-light font-medium transition';
+      });
+      document.querySelectorAll('#filter-avoid .chip-btn').forEach(btn => {
+        btn.classList.remove('active');
+        btn.className = 'chip-btn px-3 py-1.5 rounded-full text-xs border border-gold/30 bg-obsidian text-stone-400 hover:border-gold transition';
+      });
+      updateMatchedCount();
+      showToast('已重設所有篩選條件');
+    }
+
+    function getFilteredPool() {
+      const maxBudget = parseInt(document.getElementById('budget-slider').value, 10);
+      return MENU_ITEMS.filter(item => {
+        const stapleOk = state.staples.length === 0 || state.staples.includes(item.staple);
+        const flavorOk = state.flavors.length === 0 || state.flavors.includes(item.flavor);
+        const budgetOk = item.price <= maxBudget;
+        // 排除絕對忌口（若只是香菜或蔥蒜，可客製化去除，但牛肉、辣、海鮮直接排除）
+        const hardAvoids = state.avoids.filter(a => ['牛肉', '辣', '海鮮'].includes(a));
+        const avoidOk = !item.tags.some(tag => hardAvoids.includes(tag));
+        return stapleOk && flavorOk && budgetOk && avoidOk;
+      });
+    }
+
+    function updateMatchedCount() {
+      const pool = getFilteredPool();
+      document.getElementById('matched-pool-count').textContent = pool.length || MENU_ITEMS.length;
+    }
+
+    function openBlindBox(boxIndex) {
+      const boxCards = document.querySelectorAll('.blind-box-card');
+      boxCards.forEach(c => c.classList.remove('box-shaking', 'border-gold', 'bg-gold/10'));
+      
+      const targetBox = boxCards[boxIndex] || boxCards[0];
+      targetBox.classList.add('box-shaking', 'border-gold', 'bg-gold/10');
+
+      let pool = getFilteredPool();
+      if (pool.length === 0) {
+        pool = MENU_ITEMS; // 若條件過嚴則從全站熱門推薦
+      }
+
+      // 隨機挑選一組餐點
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+
+      setTimeout(() => {
+        document.getElementById('blindbox-placeholder').classList.add('hidden');
+        const revealed = document.getElementById('blindbox-revealed');
+        revealed.classList.remove('hidden');
+        // 重新觸發動畫
+        revealed.classList.remove('reveal-anim');
+        void revealed.offsetWidth;
+        revealed.classList.add('reveal-anim');
+
+        document.getElementById('revealed-emoji').textContent = chosen.emoji;
+        document.getElementById('revealed-store').textContent = `合作店家：${chosen.store}`;
+        document.getElementById('revealed-title').textContent = `[盲抽驚喜] ${chosen.name}`;
+        
+        let avoidNote = state.avoids.length > 0 ? `（已自動備註不加：${state.avoids.join('、')}）` : '';
+        document.getElementById('revealed-desc').textContent = chosen.desc + avoidNote;
+        document.getElementById('revealed-orig-price').textContent = `$${chosen.origPrice}`;
+        document.getElementById('revealed-price').textContent = chosen.price;
+
+        const addBtn = document.getElementById('add-revealed-btn');
+        addBtn.onclick = () => {
+          addToCart(chosen.id, avoidNote ? `不加${state.avoids.join('、')}` : '盲抽標準配置');
+        };
+      }, 450);
+    }
+
+    // ================= 5. 銅板價與合作店家菜單渲染 =================
+    function renderMenu(filterType) {
+      const grid = document.getElementById('menu-grid');
+      let list = MENU_ITEMS;
+
+      if (filterType === 'coin') {
+        list = MENU_ITEMS.filter(i => i.isCoin);
+      } else if (['飯', '麵', '小吃'].includes(filterType)) {
+        list = MENU_ITEMS.filter(i => i.staple === filterType);
+      }
+
+      grid.innerHTML = list.map(item => `
+        <div class="gold-card rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-14 h-14 rounded-xl bg-obsidian border border-gold/35 flex items-center justify-center text-3xl">
+                ${item.emoji}
+              </div>
+              <div class="flex flex-col items-end gap-1">
+                ${item.isCoin ? '<span class="px-2 py-0.5 rounded bg-gold/20 border border-gold text-gold text-[10px] font-bold">🪙 銅板超值</span>' : ''}
+                <span class="text-[11px] text-stone-400">${item.store}</span>
+              </div>
+            </div>
+            <h4 class="font-serif font-bold text-base text-gold-light mb-1.5 leading-snug">${item.name}</h4>
+            <p class="text-xs text-stone-400 line-clamp-2 mb-3">${item.desc}</p>
+          </div>
+          
+          <div class="pt-3 border-t border-gold/20 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-stone-500 line-through mr-1">$${item.origPrice}</span>
+              <span class="text-lg font-bold text-gold">$${item.price}</span>
+            </div>
+            <button onclick="addToCart(${item.id})" class="px-3.5 py-1.5 rounded-lg bg-gold/15 hover:bg-gold text-gold hover:text-obsidian border border-gold/60 text-xs font-bold transition">
+              + 加入
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterMenu(type, btnEl) {
+      document.querySelectorAll('.menu-tab').forEach(b => {
+        b.className = 'menu-tab px-4 py-1.5 rounded-full text-xs border border-gold/40 text-gold-light hover:border-gold transition';
+      });
+      btnEl.className = 'menu-tab active px-4 py-1.5 rounded-full text-xs border border-gold bg-gold text-obsidian font-bold transition';
+      renderMenu(type);
+    }
+
+    // ================= 6. 購物車與結帳邏輯 =================
+    function addToCart(itemId, customNote = '') {
+      const product = MENU_ITEMS.find(p => p.id === itemId);
+      if (!product) return;
+
+      const existing = state.cart.find(c => c.id === itemId && c.customNote === customNote);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ ...product, qty: 1, customNote });
+      }
+
+      updateCartUI();
+      showToast(`已將「${product.name}」加入外送袋`);
+    }
+
+    function changeQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function toggleStudentDiscount() {
+      state.studentDiscount = !state.studentDiscount;
+      document.getElementById('drawer-student-check').checked = state.studentDiscount;
+      updateDiscountLabels();
+      updateCartUI();
+    }
+
+    function toggleFridayFree() {
+      state.fridayFreeDelivery = !state.fridayFreeDelivery;
+      document.getElementById('drawer-friday-check').checked = state.fridayFreeDelivery;
+      updateDiscountLabels();
+      updateCartUI();
+    }
+
+    function syncDiscountFromDrawer() {
+      state.studentDiscount = document.getElementById('drawer-student-check').checked;
+      state.fridayFreeDelivery = document.getElementById('drawer-friday-check').checked;
+      updateDiscountLabels();
+      updateCartUI();
+    }
+
+    function updateDiscountLabels() {
+      const sLabel = document.getElementById('student-status-label');
+      sLabel.textContent = state.studentDiscount ? '● 已啟用學生證優惠' : '○ 尚未啟用學生證優惠';
+      sLabel.className = state.studentDiscount ? 'text-xs text-emerald-400 font-medium' : 'text-xs text-stone-500';
+
+      const fLabel = document.getElementById('friday-status-label');
+      fLabel.textContent = state.fridayFreeDelivery ? '● 已套用週五免運券' : '○ 尚未套用免運券';
+      fLabel.className = state.fridayFreeDelivery ? 'text-xs text-emerald-400 font-medium' : 'text-xs text-stone-500';
+    }
+
+    function updateCartUI() {
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalQty;
+
+      const container = document.getElementById('cart-items-container');
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center text-stone-400 py-12">
+            <span class="text-4xl mb-2">🎁</span>
+            <p class="text-sm">外送袋目前空空的喔</p>
+            <p class="text-xs mt-1">快去玩「盲抽盒選餐」或逛逛銅板專區吧！</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.cart.map((item, idx) => `
+          <div class="bg-obsidian border border-gold/30 rounded-lg p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">${item.emoji}</span>
+              <div>
+                <h5 class="text-xs font-bold text-gold-light leading-snug">${item.name}</h5>
+                <span class="text-[10px] text-stone-400 block">${item.store} ${item.customNote ? `· ${item.customNote}` : ''}</span>
+                <span class="text-xs font-bold text-gold mt-0.5 block">$${item.price * item.qty}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 bg-charcoal border border-gold/30 rounded-lg px-2 py-1">
+              <button onclick="changeQty(${idx}, -1)" class="text-gold hover:text-white text-xs font-bold px-1">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="changeQty(${idx}, 1)" class="text-gold hover:text-white text-xs font-bold px-1">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 試算金額
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const serviceFee = subtotal > 0 ? 5 : 0;
+      const deliveryFee = (subtotal > 0 && !state.fridayFreeDelivery) ? 30 : 0;
+      const discount = state.studentDiscount ? Math.round(subtotal * 0.15) : 0;
+      const finalTotal = Math.max(0, subtotal + serviceFee + deliveryFee - discount);
+
+      // 計算與一般平台相比省下的金額（假設一般平台服務費$30 + 運費$30）
+      const savedAmount = subtotal > 0 ? (25 + (state.fridayFreeDelivery ? 30 : 0) + discount) : 0;
+
+      document.getElementById('bill-subtotal').textContent = subtotal;
+      document.getElementById('bill-service').textContent = serviceFee;
+      document.getElementById('bill-delivery').textContent = subtotal === 0 ? '$0' : (state.fridayFreeDelivery ? '$0 (週五免運)' : '$30');
+      document.getElementById('bill-discount').textContent = discount;
+      document.getElementById('bill-total').textContent = finalTotal;
+      document.getElementById('bill-saved-badge').textContent = `已為您省下 $${savedAmount}！`;
+
+      const checkoutBtn = document.getElementById('checkout-btn');
+      checkoutBtn.disabled = subtotal === 0;
+      checkoutBtn.style.opacity = subtotal === 0 ? '0.5' : '1';
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-drawer-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function checkoutOrder() {
+      if (state.cart.length === 0) return;
+      toggleCart(false);
+
+      // 增加一點集點卡進度
+      if (state.stamps < 6) {
+        state.stamps += 1;
+        renderStamps();
+      }
+
+      // 顯示外送進度 Modal
+      const loc = document.getElementById('delivery-location').value.split(' ')[0];
+      document.getElementById('modal-location').textContent = loc;
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // 模擬即時配送狀態更新
+      const stepText = document.getElementById('delivery-step-text');
+      const progress = document.getElementById('delivery-progress');
+      stepText.textContent = '1. 合作店家已接單，火速備餐中...';
+      progress.style.width = '35%';
+
+      setTimeout(() => {
+        stepText.textContent = '2. 外送員已取餐，背著黑金保溫箱出發！';
+        progress.style.width = '75%';
+      }, 2200);
+
+      // 清空購物車
+      state.cart = [];
+      updateCartUI();
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      scrollToSection('stamp-card-section');
+    }
+
+    // ================= 7. 阿嘟集點卡與實體兌換券邏輯 =================
+    function renderStamps() {
+      const grid = document.getElementById('stamps-grid');
+      let html = '';
+      for (let i = 1; i <= 6; i++) {
+        const stamped = i <= state.stamps;
+        if (stamped) {
+          html += `
+            <div class="aspect-square rounded-full border-2 border-gold bg-gradient-to-br from-[#3A3018] to-[#1A160D] flex flex-col items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.3)] reveal-anim">
+              <span class="text-2xl">🏅</span>
+              <span class="text-[10px] font-bold text-gold mt-0.5">阿嘟認證</span>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="aspect-square rounded-full border border-dashed border-gold/40 bg-obsidian/60 flex flex-col items-center justify-center text-stone-500">
+              <span class="font-serif text-sm font-bold">${i}</span>
+              <span class="text-[9px]">待集點</span>
+            </div>
+          `;
+        }
+      }
+      grid.innerHTML = html;
+
+      document.getElementById('stamp-count-display').textContent = state.stamps;
+      document.getElementById('nav-stamp-count').textContent = state.stamps;
+      document.getElementById('stamp-progress-bar').style.width = `${(state.stamps / 6) * 100}%`;
+
+      const hint = document.getElementById('stamp-hint-text');
+      const redeemBtn = document.getElementById('redeem-voucher-btn');
+
+      if (state.voucherRedeemed) {
+        hint.innerHTML = '✅ 您已成功兌換「招牌香菇滷肉飯」，請至店家出示核銷碼！';
+        redeemBtn.disabled = true;
+        redeemBtn.textContent = '已核銷兌換';
+        redeemBtn.className = 'px-3.5 py-1.5 rounded bg-emerald-800 text-white text-xs font-bold';
+      } else if (state.stamps >= 6) {
+        hint.innerHTML = '🎉 <strong>恭喜集滿 6 點！</strong> 右側實體美食兌換券已解鎖！';
+        redeemBtn.disabled = false;
+        redeemBtn.textContent = '立即出示兌換';
+        redeemBtn.className = 'px-3.5 py-1.5 rounded bg-[#161410] text-gold hover:bg-black text-xs font-bold cursor-pointer shadow-md animate-pulse';
+      } else {
+        const left = 6 - state.stamps;
+        hint.innerHTML = `🔥 再完成 <strong>${left} 筆</strong> 訂單即可免費兌換招牌滷肉飯！`;
+        redeemBtn.disabled = true;
+        redeemBtn.textContent = `尚差 ${left} 點解鎖`;
+        redeemBtn.className = 'px-3.5 py-1.5 rounded bg-[#161410]/40 text-[#161410]/60 text-xs font-bold cursor-not-allowed';
+      }
+    }
+
+    function addSimulatedStamp() {
+      if (state.stamps < 6) {
+        state.stamps += 1;
+        renderStamps();
+        showToast('已完成訂單蓋章！目前累積 ' + state.stamps + ' 點');
+      } else {
+        showToast('已集滿 6 點！請點擊右側兌換券領取美食');
+      }
+    }
+
+    function redeemVoucher() {
+      if (state.stamps < 6) return;
+      state.voucherRedeemed = true;
+      renderStamps();
+      showToast('🎉 已產生核銷碼 HSBD-8826，請至「老地方傳統滷肉飯」櫃檯兌換！');
+    }
+
+    // ================= 8. 工具函式 =================
+    function scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
